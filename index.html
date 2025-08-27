@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中秋禮盒訂購</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom festive styles */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1602580292500-1d22e9e5766f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .slider {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 500px;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .lantern {
+            background-image: url('https://img.icons8.com/color/48/000000/lantern.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-yellow-800 text-white p-4 sticky top-0 z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">中秋節禮盒</h1>
+            <div class="space-x-4">
+                <a href="#home" class="hover:text-yellow-300">首頁</a>
+                <a href="#products" class="hover:text-yellow-300">商品介紹</a>
+                <a href="#order" class="hover:text-yellow-300">立即訂購</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slider Section -->
+    <section id="home" class="slider">
+        <div class="slide active">
+            <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRv0_Gev_iF3mgUISetchK9_4uPXPxj-owSjp5kzSQ5AfJ59HiJuyHZa7An5tHU6lmRGNQZx-hUDFmm0VsfSXDAsLmNh5SJKlQDbEL3bKOv-w" alt="Mooncake Slider 1" class="w-full h-full object-cover">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center text-white">
+                <h2 class="text-4xl font-bold mb-4">中秋團圓 禮盒首選</h2>
+                <p class="text-xl">精選月餅，送禮自用兩相宜</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://file.phew.tw/content/article/web_pic_2021_09_13_16_50_19.jpg" alt="Mooncake Slider 2" class="w-full h-full object-cover">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center text-white">
+                <h2 class="text-4xl font-bold mb-4">濃情蜜意</h2>
+                <p class="text-xl">多款口味，任君挑選</p>
+            </div>
+        </div>
+        <button class="absolute top-1/2 left-4 text-white text-3xl bg-yellow-800 p-2 rounded-full" onclick="prevSlide()">&larr;</button>
+        <button class="absolute top-1/2 right-4 text-white text-3xl bg-yellow-800 p-2 rounded-full" onclick="nextSlide()">&rarr;</button>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-opacity-80 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-yellow-800">中秋禮盒介紹</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lantern">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <img src="https://virtusmedical.com/photos/Health%20Tips/2021-health-mooncake.jpg" alt="Classic Mooncake" class="w-full h-48 object-cover rounded">
+                    <h3 class="text-xl font-bold mt-4">經典月餅禮盒</h3>
+                    <p class="mt-2">傳統蓮蓉與蛋黃月餅，濃郁香醇，回味無窮。</p>
+                    <p class="mt-2 font-bold">NT$888</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <img src="https://i0.wp.com/jerosse.com.tw/wp-content/uploads/%E6%9C%88%E9%A4%85%E7%86%B1%E9%87%8F%E5%9C%96%E7%89%871-scaled.jpg" alt="Modern Mooncake" class="w-full h-48 object-cover rounded">
+                    <h3 class="text-xl font-bold mt-4">創意月餅禮盒</h3>
+                    <p class="mt-2">抹茶、巧克力等多種新穎口味，驚喜您的味蕾。</p>
+                    <p class="mt-2 font-bold">NT$1088</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <img src="https://scare.senao.com.tw/media/bb4a59f9-4554-4def-8c99-e658e3f5408e.jpg" alt="Luxury Mooncake" class="w-full h-48 object-cover rounded">
+                    <h3 class="text-xl font-bold mt-4">蛋黃酥禮盒</h3>
+                    <p class="mt-2">綿密細膩的紅豆泥，搭配金黃鹹甜的鹹蛋黃，甜而不膩。</p>
+                    <p class="mt-2 font-bold">NT$1000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="py-16 bg-yellow-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-yellow-800">立即訂購</h2>
+            <div class="max-w-3xl mx-auto">
+                <iframe src="https://forms.gle/JwND73awCn2ZArnr5" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">載入中...</iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-yellow-800 text-white p-4">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 中秋節禮盒訂購. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto-slide every 5 seconds
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
